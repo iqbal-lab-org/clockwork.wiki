@@ -125,4 +125,69 @@ files from disk in parallel.
 
 ## Error messages
 
-The possible error messages are as follows (to be completed).
+Most messages in the output file take the tab-delimited form
+(possibly without the column_name):
+
+    error_type   column_name   value   row_number_of_input_spreadsheet
+
+The types of error are as follows.
+
+* **`File_not_found`**. Example:
+    ```
+    File_not_found   foo.1.fq.gz  10
+    ```
+  This means the file `foo.1.fq.gz` on row 10 was not found on disk.
+
+* **`md5_error`**. Example:
+    ```
+    md5_error   foo.1.fq.gz   abcde   12345
+    ```
+  This means that the file `foo.1.fq.gz` has md5 sum 'abcde', but the spreadsheet
+  said '12345'.
+
+* **`Empty_field`**. Example:
+    ```
+    Empty_field   subject_id   20
+    ```
+  This means that the subject_id in row 20 was empty.
+
+* **`Non_unique`**. Example:
+    ```
+    Non_unique   reads_file_1   foo.fq.gz   2,3
+    ```
+  This means that the filename `foo.fq.gz` was given for `reads_file_1`
+  in rows 2 and 3 of the spreadsheet. Several other columns in
+  the spreadsheet are similarly checked.
+
+* **`Filename_in_both_columns`**. Example:
+    ```
+    Filename_in_both_columns   foo.fq
+    ```
+  This means that the filename appears somewhere in the
+  column `reads_file_1` and in `reads_file_2`.
+
+* **`md5_in_both_columns`**. This is similar to
+`Filename_in_both_columns`, except for the columns
+`reads_file_1_md5`, `reads_file_2_md5`.
+
+* **`Not_an_integer`**. Example:
+    ```
+    Not_an_integer    sequence_replicate_number   x    42
+    ```
+  This means that the `sequence_replicate_number` given in row
+  42 was "x", but it should be an integer.
+
+* **`Integer_out_of_range`**. Example:
+    ```
+    Integer_out_of_range    sequence_replicate_number   -1    42
+    ```
+  This means that the `sequence_replicate_number` given in row
+  42 was out of the allowed range. In this case it should always
+  be a positive number.
+
+* **`Unknown_instrument_model`**. Example:
+    ```
+    Unknown_instrument_model    HiSeq50   111
+    ```
+  This means that the instrument model in row 111 was not
+  recognised.
