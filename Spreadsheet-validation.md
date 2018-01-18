@@ -13,7 +13,8 @@ validation. Instead, use the recommended method below.
 
 ### Install method 1: recommended method
 
-Download the latest release of the code and navigate to
+Download the [latest release](https://github.com/iqbal-lab-org/clockwork/releases/)
+of the code and navigate to
 the Python directory:
 
     cd python/
