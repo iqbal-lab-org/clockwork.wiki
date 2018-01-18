@@ -5,24 +5,39 @@ how to validate an import spreadsheet and data on disk.
 
 ## Install the validation script
 
-Important: you do not need to follow the main installation
-instructions for installing everything (unless you really want to!).
-Instead, use the following steps.
+Important: the validation script is part of the main clockwork code.
+However, you do not need to follow the
+[[main installation instructions|Installation]]
+for installing everything if you only want to run the
+validation. Instead, use the recommended method below.
+
+### Install method 1: recommended method
 
 Download the latest release of the code and navigate to
 the Python directory:
 
     cd python/
 
-Install the script with:
+If you do have write access to your central Python3
+installation, then install the script with:
 
     python3 setup.py install
 
-If you do not have write access to your central Python3
-installation, then use the `--user` option to
+Alternatively, use the `--user` option to
 install to your home directory:
 
     python3 setup.py install --user
+
+### Install method 2: Singularity container (not recommended)
+
+If you only want to run the validation, please see
+the recommended method above. Alternatively, if you
+want to use the Singularity container instead, then
+follow the [[main installation instructions|Installation]].
+Then replace each call to `clockwork` below, with
+`singularity exec clockwork`.
+
+### Check the installation
 
 You should now have a script installed called `clockwork`.
 It can run various tasks, but the only one we need is
@@ -101,7 +116,8 @@ the md5 check completely. We recommend that you:
 there are no more errors, using the option `--threads 0`.
 
 2. run the validation including the md5 sum checks, using
-the option `--threads 1` or `--threads 2`, or a bigger number.
+the option `--threads 1`, `--threads 2`, or
+possibly a bigger number.
 But beware that setting this number too high will not
 give any benefit because there is a limit to reading
 files from disk in parallel.
