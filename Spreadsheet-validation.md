@@ -5,6 +5,10 @@ how to validate an import spreadsheet and data on disk.
 
 ## Install the validation script
 
+Important: you do not need to follow the main installation
+instructions for installing everything (unless you really want to!).
+Instead, use the following steps.
+
 Download the latest release of the code and navigate to
 the Python directory:
 
