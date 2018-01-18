@@ -10,7 +10,9 @@ and [BWA MEM](https://github.com/lh3/bwa)/[Samtools](http://www.htslib.org/).
 4. Variant calling using
 [BWA MEM](https://github.com/lh3/bwa)/[Samtools](http://www.htslib.org/)
 and [cortex](https://github.com/iqbal-lab/cortex). This pipeline is
-under development. Current output is an unfiltered VCF file from each tool.
+under development. Current output is an unfiltered
+[VCF](http://www.internationalgenome.org/wiki/Analysis/variant-call-format)
+file from each tool.
 
 The pipelines can be run either with or without a
 sample tracking database (except import). If you are
