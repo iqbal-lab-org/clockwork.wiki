@@ -5,29 +5,41 @@ how to validate an import spreadsheet and data on disk.
 
 ## Install the validation script
 
+There are two options: install the entire clockwork codebase,
+or just a minimal install of a script to only do the validation.
+If you do not need the whole codebase, then the minimal
+install is recommended.
+
+### Install method 1: only install the validation
+
+This option is recommended if you only want to run the validation,
+and none of the pipelines.
+
+Get the code:
+
+    git clone --recursive https://github.com/iqbal-lab-org/clockwork_validate_spreadsheet.git
+    cd clockwork_validate_spreadsheet
+
+Then install:
+
+    python3 setup.py install
+
+Alternatively, if that command gave errors with permissions,
+install into your home directory:
+
+    python3 setup.py install --user
+
+You should now have a script installed called
+`clockwork_validate_spreadsheet`.
+
+
+
 Important: the validation script is part of the main clockwork code.
 However, you do not need to follow the
 [[main installation instructions|Installation]]
 for installing everything if you only want to run the
 validation. Instead, use the recommended method below.
 
-### Install method 1: recommended method
-
-Download the [latest release](https://github.com/iqbal-lab-org/clockwork/releases/)
-of the code and navigate to
-the Python directory:
-
-    cd python/
-
-If you do have write access to your central Python3
-installation, then install the script with:
-
-    python3 setup.py install
-
-Alternatively, use the `--user` option to
-install to your home directory:
-
-    python3 setup.py install --user
 
 ### Install method 2: Singularity container (not recommended)
 
@@ -35,20 +47,21 @@ If you only want to run the validation, please see
 the recommended method above. Alternatively, if you
 want to use the Singularity container instead, then
 follow the [[main installation instructions|Installation]].
-Then replace each call to `clockwork` below, with
-`singularity exec clockwork`.
+Then replace each call to `clockwork_validate_spreadsheet` below, with
+`singularity exec clockwork validate_spreadsheet`.
 
 ### Check the installation
 
-You should now have a script installed called `clockwork`.
+You should now have a script installed called
+`clockwork_validate_spreadsheet`.
 It can run various tasks, but the only one we need is
 `validate_spreadsheet`. If the installation was
 successful, then you should be able to get the help
 message:
 
 ```
-$ clockwork validate_spreadsheet --help
-usage: clockwork validate_spreadsheet <in.xlsx> <data_dir> <errors_out.txt>
+$ clockwork_validate_spreadsheet -h
+usage: clockwork_validate_spreadsheet [options] <in.xlsx> <data_dir> <errors_out.txt>
 
 Validates import spreadsheet, and checks files in the sheet are on disk, in
 the directory data_dir. Writes errors to errors_out.txt -- this will be empty
@@ -63,6 +76,7 @@ optional arguments:
   -h, --help     show this help message and exit
   --threads INT  Number of files to calculate md5 sum in parallel. Set to zero
                  to skip md5 checks [1]
+  --version      show program's version number and exit
 ```
 
 # A note on filenames
@@ -96,7 +110,7 @@ in the previous section), and the spreadsheet is called
 `import.xlsx`, run:
 
 ```
-clockwork validate_spreadsheet import.xlsx my_data/ output.txt
+clockwork_validate_spreadsheet import.xlsx my_data/ output.txt
 ```
 
 This will check the consistency of the spreadsheet and the
