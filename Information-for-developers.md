@@ -13,6 +13,11 @@ is done by a script `scripts/install_dependencies.sh`.
 Note: you will probably want to change the lines in
 `VagrantFile` that mount directories from the host inside the VM.
 
+The VagrantFile uses the [vagrant-disksize plugin](https://github.com/sprotheroe/vagrant-disksize).
+Install it like this:
+
+    vagrant plugin install vagrant-disksize
+
 Set up, start, and log into the VM by running these commands
 from the (`vagrant/`) directory:
 
