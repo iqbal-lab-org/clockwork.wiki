@@ -54,8 +54,7 @@ Then replace each call to `clockwork_validate_spreadsheet` below, with
 
 You should now have a script installed called
 `clockwork_validate_spreadsheet`.
-It can run various tasks, but the only one we need is
-`validate_spreadsheet`. If the installation was
+If the installation was
 successful, then you should be able to get the help
 message:
 
