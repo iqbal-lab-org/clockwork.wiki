@@ -157,3 +157,12 @@ Using a database:
       --pipeline_root Pipeline_root \
       --db_config_file db.ini
 
+## Mykrobe predict pipeline
+
+To be documented...
+
+## ENA submission
+
+To be documented...
+
+
