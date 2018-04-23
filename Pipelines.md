@@ -40,8 +40,9 @@ on a single sample at a time without using a database.
 Note that a database is required to run the import,
 ENA submission, and mykrobe pipelines.
  
-If you are not going to use a tracking database, then skip the
-next section. 
+If you are not going to use a tracking database, then ignore
+the rest of this page and see
+[[Pipelines without a database|Pipelines-without-a-database]].
 
 ## Database setup
 
