@@ -94,18 +94,11 @@ To set up the contamination reference:
 Note: the files in `/clockwork/` are in the container. You should not
 expect them to be present on your host.
 
-To setup the QC/variant reference using a database:
+To setup the QC/variant reference:
 
     singularity exec clockwork_container.img clockwork reference_prepare \
       --db_config_file db.ini --pipeline_references_root Pipeline_refs \
       --name NC_000962.3 \
-      /clockwork/reference_genomes/NC_000962.3.fa
-
-
-Or, if you are not using a database:
-
-    singularity exec clockwork_container.img clockwork reference_prepare \
-      --outdir Reference.NC_000962.3 \
       /clockwork/reference_genomes/NC_000962.3.fa
 
 
@@ -127,7 +120,7 @@ input directory into clockwork's pipeline root directory structure.
 
 ## Remove contamination pipeline
 
-Using a database:
+Run this command:
 
     nextflow run nextflow/remove_contam.nf \
       -with-singularity clockwork_container.img \
@@ -138,7 +131,7 @@ Using a database:
 
 ## QC pipeline
 
-Using a database:
+Run this command:
 
     nextflow run nextflow/qc.nf \
       -with-singularity clockwork_container.img \
@@ -146,14 +139,6 @@ Using a database:
       --references_root  Pipeline_refs \
       --pipeline_root Pipeline_root \
       --db_config_file db.ini
-
-Run on one read pair:
-
-    nextflow run nextflow/qc.nf \
-      -with-singularity clockwork_container.img \
-      --ref_fasta Reference.NC_000962.3/ref.fa \
-      --reads_in1 reads_1.fastq --reads_in2 reads_2.fastq \
-      --output_dir qc_out
 
 
 ## Variant calling pipeline
