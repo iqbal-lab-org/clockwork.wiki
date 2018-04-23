@@ -3,6 +3,9 @@
 Note: these pipelines were made for the [CRyPTIC](http://www.crypticproject.org/) project, but
 in principle can be used on any bacteria.
 
+The pipelines are designed for use with paired reads, and assume a pair of FASTQ files
+for each sequencing run.
+
 The following help pages are available:
 
 1. [[Installation|Installation]] - installation instructions for pipeline users.
