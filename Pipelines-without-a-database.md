@@ -62,3 +62,22 @@ Run the QC pipeline with this command:
       --ref_fasta Reference.NC_000962.3/ref.fa \
       --reads_in1 reads_1.fastq --reads_in2 reads_2.fastq \
       --output_dir qc_out
+
+
+## Variant calling
+
+This calls variants on one sample. It uses the same
+reference directory that was created above in the QC
+section (using the `clockwork reference_prepare` command).
+
+Run the pipeline with:
+
+    nextflow run nextflow/variant_call.nf \
+      -with-singularity clockwork_container.img \
+      --ref_dir Reference.NC_000962.3/ \
+      --reads_in1 reads_1.fastq --reads_in2 reads_2.fastq \
+      --output_dir variant_call_out \
+      --sample_name my_sample
+
+Note: `my_sample` (change as appropriate for your sample) will
+be used as the sample name in the produced VCF files.
