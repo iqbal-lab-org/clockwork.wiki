@@ -152,11 +152,3 @@ Using a database:
       --pipeline_root Pipeline_root \
       --db_config_file db.ini
 
-Run on one read pair:
-
-    nextflow run nextflow/variant_call.nf \
-      -with-singularity clockwork_container.img \
-      --ref_dir Reference.NC_000962.3/ \
-      --reads_in1 reads_1.fastq --reads_in2 reads_2.fastq \
-      --output_dir variant_call_out \
-      --sample_name my_sample
