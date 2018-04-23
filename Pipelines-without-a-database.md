@@ -35,3 +35,30 @@ Use this command to run the pipeline on a pair of FASTQ files:
       --reads_in1 reads_1.fastq --reads_in2 reads_2.fastq \
       --outprefix OUT
 
+## QC
+
+This runs FASTQ, and also maps to a reference genome and runs
+`samtools stats` and `plot-bamstats` to generate more stats and QC plots.
+
+First prepare the reference genome with this command:
+
+    singularity exec clockwork_container.img clockwork reference_prepare \
+      --outdir Reference.NC_000962.3 \
+      /clockwork/reference_genomes/NC_000962.3.fa 
+
+Note: `/clockwork/reference_genomes/NC_000962.3.fa` is inside the
+container, and is the _M. tuberculosis` H37Rv reference genome.
+You can provide your own FASTA file instead.
+
+The previous command only needs to be run once, making a directory
+called `Reference.NC_000962.3`, which
+is then used as the reference data when running the
+QC and variant call pipelines.
+
+Run the QC pipeline with this command:
+
+    nextflow run nextflow/qc.nf \
+      -with-singularity clockwork_container.img \
+      --ref_fasta Reference.NC_000962.3/ref.fa \
+      --reads_in1 reads_1.fastq --reads_in2 reads_2.fastq \
+      --output_dir qc_out
