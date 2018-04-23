@@ -36,6 +36,11 @@ file made by Mykrobe.
 (output by the remove contamination pipeline) to the
 [ENA](https://www.ebi.ac.uk/ena).
 
+IMPORTANT: after importing data, the remove contamination pipeline
+should be run to produce decontaminated reads.
+All other pipelines use the decontaminated reads as input.
+
+
 ## Running without a database
 
 Clockwork was built to run on tens of thousands of samples,
