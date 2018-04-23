@@ -115,7 +115,11 @@ To setup the QC/variant reference:
 ## Import pipeline
 
 This is only relevant if you are using a database. It imports FASTQ files,
-taking metadata from a spreadsheet (in xlsx or TSV format). Run:
+taking metadata from a spreadsheet (in xlsx or TSV format).
+For a description of the spreadsheet format, please see
+[[this page describing the import spreadsheet format|Import-spreadsheet]].
+
+Run:
 
     nextflow run nextflow/import.nf \
       -with-singularity clockwork_container.img \
