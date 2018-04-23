@@ -162,7 +162,7 @@ Run this command:
 
 ## Variant calling pipeline
 
-Using a database:
+Run this command:
 
     nextflow run nextflow/variant_call.nf \
       -with-singularity clockwork_container.img \
