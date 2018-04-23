@@ -1,5 +1,19 @@
 # Pipelines
 
+## Overview
+
+Each clockwork pipelines uses Nextflow to run each stage of its workflow, and
+a MySQL database to store information about each sample, and which samples
+have had which pipelines run on them. Running one pipeline means one run
+of a Nextflow script, which will query the database to find samples that
+have not already had that pipeline run on them, it will run the pipeline
+on those samples, then update the database accordingly.
+
+All clockwork files are stored in a "pipeline root" directory. Clockwork
+chooses the location of the files within this directory, and should not be moved,
+renamed, or deleted by the user. Scripts are available to report the location
+of files inside the pipeline root directory for each sample. 
+
 The pipelines are:
 
 1. Import: imports new data into the tracking database, and FASTQ files on disk.
