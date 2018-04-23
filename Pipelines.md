@@ -31,10 +31,17 @@ The output is a
 file from minos. The unfiltered VCF files from BWA+samtools and Cortex
 are also kept.
 
-The pipelines can be run either with or without a
-sample tracking database (except import). If you are
-not going to use a tracking database, then skip the
-next section.
+## Running without a database
+
+Clockwork was built to run on tens of thousands of samples,
+using a database to track samples and pipeline runs.
+However, it is possible to run most of the pipelines
+on a single sample at a time without using a database.
+Note that a database is required to run the import,
+ENA submission, and mykrobe pipelines.
+ 
+If you are not going to use a tracking database, then skip the
+next section. 
 
 ## Database setup
 
