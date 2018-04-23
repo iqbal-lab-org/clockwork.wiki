@@ -83,7 +83,7 @@ The pipelines require the following reference sequences:
 The container has references for TB, or you can provide your own (to
 be documented).
 
-To set up the contamination reference if you are using a database:
+To set up the contamination reference:
 
     singularity exec clockwork_container.img clockwork reference_prepare \
       --db_config_file db.ini --pipeline_references_root Pipeline_refs \
@@ -93,13 +93,6 @@ To set up the contamination reference if you are using a database:
 
 Note: the files in `/clockwork/` are in the container. You should not
 expect them to be present on your host.
-
-Or, if you are not using a database:
-
-    singularity exec clockwork_container.img clockwork reference_prepare \
-      --contam_tsv /clockwork/reference_genomes/remove_contam.tsv \
-      --outdir Reference.remove_contam \
-      /clockwork/reference_genomes/remove_contam.fa.gz
 
 To setup the QC/variant reference using a database:
 
@@ -142,16 +135,6 @@ Using a database:
       --references_root Pipeline_refs \
       --pipeline_root Pipeline_root \
       --db_config_file db.ini
-
-Run on one read pair:
-
-    nextflow run nextflow/remove_contam.nf \
-      -with-singularity clockwork_container.img \
-      --ref_fasta Reference.remove_contam/ref.fa \
-      --ref_metadata_tsv Reference.remove_contam/remove_contam_metadata.tsv \
-      --reads_in1 reads_1.fastq --reads_in2 reads_2.fastq \
-      --outprefix OUT
-
 
 ## QC pipeline
 
