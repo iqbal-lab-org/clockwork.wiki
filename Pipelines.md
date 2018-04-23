@@ -101,8 +101,13 @@ To set up the contamination reference:
       --name remove_contam \
       /clockwork/reference_genomes/remove_contam.fa.gz
 
-Note: the files in `/clockwork/` are in the container. You should not
+Notes:
+1. The files in `/clockwork/` are in the container. You should not
 expect them to be present on your host.
+2. The command takes around 1.5 hours to run, and uses around 10GB
+of RAM. This is because it is running `bwa index` on a large
+reference genome, which includes the human genome.
+
 
 To setup the QC/variant reference:
 
