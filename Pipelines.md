@@ -30,6 +30,11 @@ The output is a
 [VCF](http://www.internationalgenome.org/wiki/Analysis/variant-call-format)
 file from minos. The unfiltered VCF files from BWA+samtools and Cortex
 are also kept.
+5. Mykrobe predict: runs mykrobe predict, outputting the JSON
+file made by Mykrobe.
+6. ENA submission: this submits the decontaminated reads
+(output by the remove contamination pipeline) to the
+[ENA](https://www.ebi.ac.uk/ena).
 
 ## Running without a database
 
