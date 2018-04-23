@@ -104,7 +104,8 @@ taking metadata from a spreadsheet (in xlsx or TSV format). Run:
       --db_config_file db.ini \
 
 It will find all spreadsheets called `*.xlsx` or `*.tsv`, and import their
-data.
+data. IMPORTANT: all imported FASTQ files are moved from the
+input directory into clockwork's pipeline root directory structure.
 
 ## Remove contamination pipeline
 
