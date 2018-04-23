@@ -2,7 +2,7 @@
 
 ## Overview
 
-Each clockwork pipelines uses Nextflow to run each stage of its workflow, and
+Each clockwork pipeline uses Nextflow to run each stage of its workflow, and
 a MySQL database to store information about each sample, and which samples
 have had which pipelines run on them. Running one pipeline means one run
 of a Nextflow script, which will query the database to find samples that
