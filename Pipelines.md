@@ -10,9 +10,12 @@ have not already had that pipeline run on them, it will run the pipeline
 on those samples, then update the database accordingly.
 
 All clockwork files are stored in a "pipeline root" directory. Clockwork
-chooses the location of the files within this directory, and should not be moved,
+chooses the location of the files within this directory. Those files inside
+the pipeline root directory should not be moved,
 renamed, or deleted by the user. Scripts are available to report the location
-of files inside the pipeline root directory for each sample. 
+of files inside the pipeline root directory for each sample. The pipeline
+root directory itself can be moved/renamed because it is a parameter when
+running pipelines. 
 
 The pipelines are:
 
