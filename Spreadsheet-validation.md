@@ -155,8 +155,8 @@ The types of error are as follows.
     ```
     md5_error   foo.1.fq.gz   abcde   12345
     ```
-  This means that the file `foo.1.fq.gz` has md5 sum 'abcde', but the spreadsheet
-  said '12345'.
+  This means that the file `foo.1.fq.gz` has md5 sum '12345', but the spreadsheet
+  said 'abcde'.
 
 * **`Empty_field`**. Example:
     ```
