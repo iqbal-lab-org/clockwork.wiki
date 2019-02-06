@@ -47,7 +47,7 @@ First prepare the reference genome with this command:
       /clockwork/reference_genomes/NC_000962.3.fa 
 
 Note: `/clockwork/reference_genomes/NC_000962.3.fa` is inside the
-container, and is the _M. tuberculosis` H37Rv reference genome.
+container, and is the _M. tuberculosis_ H37Rv reference genome.
 You can provide your own FASTA file instead.
 
 The previous command only needs to be run once, making a directory
