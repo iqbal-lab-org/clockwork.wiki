@@ -93,32 +93,47 @@ The pipelines require the following reference sequences:
 1. Genomes to use for removing contamination from reads.
 2. At least one reference genome to use for QC and variant calling.
 
-The container has references for TB, or you can provide your own (to
-be documented).
+There is a script provided in the container that can download reference
+files for TB. Or you can provide your own files (to be documented).
+The following instructions are for downloading and setting up reference
+files for TB.
+
+Download the reference genomes for contamination removal and variant calling:
+
+    singularity exec clockwork_container.img download_tb_reference_files.pl ref_data
+
+That will download the data into a new directory called `ref_data`, with
+the files in the form needed for the `reference_prepare` command described
+next. It takes about 40 minutes to run because it downloads and
+processes several GBs of data.
 
 To set up the contamination reference:
 
     singularity exec clockwork_container.img clockwork reference_prepare \
       --db_config_file db.ini --pipeline_references_root Pipeline_refs \
-      --contam_tsv /clockwork/reference_genomes/remove_contam.tsv \
+      --contam_tsv ref_data/remove_contam.tsv \
       --name remove_contam \
-      /clockwork/reference_genomes/remove_contam.fa.gz
+      ref_data/remove_contam.fa.gz
 
 Notes:
-1. The files in `/clockwork/` are in the container. You should not
-expect them to be present on your host.
+1. The files in `ref_data` in the above command
+are made by the `download_tb_reference_files.pl`.
 2. The command takes around 1.5 hours to run, and uses around 10GB
 of RAM. This is because it is running `bwa index` on a large
 reference genome, which includes the human genome.
 
 
-To setup the QC/variant reference:
+To setup version 3 of the H37Rv reference genome so that we
+can use it for the QC and variant calling pipelines:
 
     singularity exec clockwork_container.img clockwork reference_prepare \
       --db_config_file db.ini --pipeline_references_root Pipeline_refs \
       --name NC_000962.3 \
-      /clockwork/reference_genomes/NC_000962.3.fa
+      ref_data/NC_000962.3.fa
 
+The `ref_data` directory will also contain versions 1 and 2 of H37Rv, should
+you wish to use those instead by changing the 3 to a 1 or 2 in the last
+two lines of that command.
 
 ## Import pipeline
 
