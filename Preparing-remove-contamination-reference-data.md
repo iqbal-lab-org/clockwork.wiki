@@ -69,7 +69,7 @@ In that example, we have two groups of contamination genomes,
 the reference genome, and another genome of interest. The
 `interesting_to_count` sequence is not the reference, but
 we also do not count it as contamination. This means that when
-the remove contamination pipeline is run, it report how many
+the remove contamination pipeline is run, it will report how many
 reads matched `interesting_to_count`, but not remove them.
 
 # Using the input files
