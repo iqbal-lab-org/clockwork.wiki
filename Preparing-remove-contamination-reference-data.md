@@ -2,7 +2,7 @@
 
 The clockwork pipeline to remove contamination uses BWA to map
 to genomes, to decide if each read pair should be removed or not.
-This page describes to use your genomes of choice for the pipeline.
+This page describes how to use your genomes of choice for the pipeline.
 If you are processing Mtb data, then we recommend that you use the
 built-in script do make these files (please read how to
 [[ set up reference genomes | Pipelines#Set up reference genomes ]]).
@@ -113,7 +113,7 @@ see something like this in MySQL:
     | reference_id | name                 |
     +--------------+----------------------+
     |            1 | foo                  |
-    |            2 | my_ref               |
+    |            2 | my_name              |
     +--------------+----------------------+
 
 and you would need to use `--ref_id 2`.
