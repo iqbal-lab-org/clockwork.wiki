@@ -135,7 +135,22 @@ can use it for the QC and variant calling pipelines:
 
 The `ref_data` directory will also contain versions 1 and 2 of H37Rv, should
 you wish to use those instead by changing the 3 to a 1 or 2 in the last
-two lines of that command.
+two lines of that command. Or you can use your genome of choice by changing
+the name and providing your own FASTA file. If you ran the commands above,
+in MySQL you should see this:
+
+    select * from Reference;
+    +--------------+----------------------+
+    | reference_id | name                 |
+    +--------------+----------------------+
+    |            1 | remove_contam        |
+    |            2 | NC_000962.3          |
+    +--------------+----------------------+
+
+You need to use the `reference_id` to refer to the references
+when running the pipelines, not the name. If you used your own
+data, then the names will be whatever you chose when running the
+commands.
 
 ## Import pipeline
 
