@@ -117,7 +117,7 @@ To set up the contamination reference:
 
 Notes:
 1. The files in `ref_data` in the above command
-are made by the `download_tb_reference_files.pl`.
+are made by the script `download_tb_reference_files.pl`.
 2. The command takes around 1.5 hours to run, and uses around 10GB
 of RAM. This is because it is running `bwa index` on a large
 reference genome, which includes the human genome.
