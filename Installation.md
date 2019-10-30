@@ -20,5 +20,4 @@ Run this to make the container `clockwork_container.img` (you must be inside the
 directory `singularity/` for the build to work):
 
     cd singularity/
-    sudo singularity image.create -s 8000 clockwork_container.img
     sudo singularity build clockwork_container.img clockwork_container.def
