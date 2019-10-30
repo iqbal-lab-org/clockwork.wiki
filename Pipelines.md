@@ -94,7 +94,8 @@ The pipelines require the following reference sequences:
 2. At least one reference genome to use for QC and variant calling.
 
 There is a script provided in the container that can download reference
-files for TB. Or you can provide your own files (to be documented).
+files for TB. Or you can provide your own files, by following the
+instructions on [[ preparing remove contamination reference data | Preparing-remove-contamination-reference-data ]].
 The following instructions are for downloading and setting up reference
 files for TB.
 
