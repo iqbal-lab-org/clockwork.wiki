@@ -100,7 +100,8 @@ files for TB.
 
 Download the reference genomes for contamination removal and variant calling:
 
-    singularity exec clockwork_container.img /clockwork/scripts/download_tb_reference_files.pl ref_data
+    singularity exec clockwork_container.img \
+      /clockwork/scripts/download_tb_reference_files.pl ref_data
 
 That will download the data into a new directory called `ref_data`, with
 the files in the form needed for the `reference_prepare` command described
