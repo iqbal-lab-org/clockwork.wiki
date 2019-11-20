@@ -208,7 +208,35 @@ Run this command:
 
 ## Mykrobe predict pipeline
 
-To be documented...
+First, you need to register a mykrobe panel with clockwork.
+To register the panel `201901`, which at the time of writing is
+the latest built-in panel for mykrobe, run this:
+
+    singularity exec clockwork_container.img clockwork db_add_mykrobe_panel \
+    db.ini tb 201901 Pipeline_refs
+
+That updated the database, telling clockwork that we will be using the
+`201901` panel. In MySQL you should see this:
+
+    select * from Reference;
+    +--------------+---------------+
+    | reference_id | name          |
+    +--------------+---------------+
+    |            1 | remove_contam |
+    |            2 | H37Rv         |
+    |            3 | 201901        |
+    +--------------+---------------+
+
+The newly-added mykrobe panel has `reference_id` `3`.
+
+Now run the mykrobe pipeline using the following command.
+
+    nextflow run nextflow/mykrobe_predict.nf \
+      -with-singularity clockwork_container.img \
+      --ref_id 3 \
+      --references_root Pipeline_refs \
+      --pipeline_root Pipeline_root \
+      --db_config_file db.ini
 
 ## ENA submission
 
