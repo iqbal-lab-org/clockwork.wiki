@@ -39,7 +39,7 @@ Reads_kept_after_remove_contam  0          100100
 Depending on the remove contamination reference used, the contents may look different.
 The reference sequences are grouped - the `Name` column is the name
 of the group. `Is_contam` value `0` means reads will not be removed,
-and a vlue of `1` means that they are.
+and a value of `1` means that they are.
 In this example, there were 5 human reads and 10 virus reads removed.
 There were 100000 TB and 100 unmapped reads, all of which were retained.
 
@@ -47,7 +47,36 @@ There were 100000 TB and 100 unmapped reads, all of which were retained.
 
 
 # QC
-To be completed
+Running `clockwork find_data` with the option `--pipeline qc` will output a tab-delimited
+file with the QC output directory for each pair of fastq files. It is in the
+column `pipeline_directory`, and will look like
+`Pipeline_root/00/00/12/34/1234/Pipelines/1/qc/0.1.7/`.
+
+Inside that directory are the results of running
+[fastqc](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/)
+and [samtools stats](http://www.htslib.org/doc/samtools-stats.html).
+
+Key results from those two tools are also stored in the database. You can extract
+them using this mysql query:
+```
+select * from QC join Seqrep on QC.seqrep_id = Seqrep.seqrep_id join Isolate on Isolate.isolate_id = Seqrep.isolate_id join Sample on Isolate.sample_id = Sample.sample_id;
+```
+Note: if you want mean depth, it can be calculated using the `samtools_bases_mapped_cigar` column from
+the output of that query (divide it by the genome size).
+
 
 # Variant call
-To be completed
+Running `clockwork find_data` with the option `--pipeline variant_call` will output a tab-delimited
+file with the variant_call output directory for each isolate. It is in the
+column `pipeline_directory`, and will look like
+`Pipeline_root/00/00/12/34/1234/Pipelines/1/variant_call/0.8.3.ref.3`.
+
+The final VCF file is called `minos/final.vcf`. The pipeline first
+calls variants using samtools and cortex (the output from those
+tools are in directories with the tool names). The unfiltered calls from
+samtools and cortex are input to
+[minos](https://github.com/iqbal-lab-org/minos) to make the final
+call set.
+
+Note: variants are not stored in the database - you need to use the
+VCF file for each isolate.
