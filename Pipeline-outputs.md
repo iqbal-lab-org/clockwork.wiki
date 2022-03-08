@@ -43,7 +43,11 @@ and a value of `1` means that they are.
 In this example, there were 5 human reads and 10 virus reads removed.
 There were 100000 TB and 100 unmapped reads, all of which were retained.
 
-
+The total kept and removed are stored in the database. This query will
+give you the numbers:
+```
+select site_id,subject_id,sample_id_from_lab,isolate_number_from_lab,sequence_replicate_number,dataset_name,original_total,contamination,not_contamination,unmapped,total_after_remove_contam from Seqrep join Isolate on Seqrep.isolate_id = Isolate.isolate_id join Sample on Isolate.sample_id = Sample.sample_id join Read_counts on Seqrep.seqrep_id = Read_counts.seqrep_id
+```
 
 
 # QC
