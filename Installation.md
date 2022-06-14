@@ -13,7 +13,7 @@ available from the container registry
 * [Singularity](http://singularity.lbl.gov/) or Docker
 * [MySQL](https://www.mysql.com/) (not needed if you want to run pipelines on each sample individually)
 * [nextflow](https://www.nextflow.io/)
-* debootstrap to build the container (eg on Ubuntu `sudo apt install debootstrap`)
+* debootstrap to build the Singularity container (eg on Ubuntu `sudo apt install debootstrap`)
 
 
 ## Build the Singularity container
@@ -31,8 +31,8 @@ Errors were encountered while processing:
  mysql-server-8.0
  mysql-server
 ```
-If it does, then it breaks the build (port conflicts).
-Look for mysql running like this:
+If mysql is running, then it breaks the build (port conflicts).
+Look for mysql running like this (on Ubuntu):
 ```
 $ sudo netstat -tulpn
 Active Internet connections (only servers)
