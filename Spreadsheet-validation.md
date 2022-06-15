@@ -16,18 +16,21 @@ This option is recommended if you only want to run the validation,
 and none of the pipelines.
 
 Get the code:
-
-    git clone --recursive https://github.com/iqbal-lab-org/clockwork_validate_spreadsheet.git
-    cd clockwork_validate_spreadsheet
+```sh
+git clone --recursive https://github.com/iqbal-lab-org/clockwork_validate_spreadsheet.git
+cd clockwork_validate_spreadsheet
+```
 
 Then install:
-
-    python3 setup.py install
+```sh
+python3 setup.py install
+```
 
 Alternatively, if that command gave errors with permissions,
 install into your home directory:
-
-    python3 setup.py install --user
+```sh
+python3 setup.py install --user
+```
 
 You should now have a script installed called
 `clockwork_validate_spreadsheet`.
@@ -36,7 +39,7 @@ You should now have a script installed called
 
 Important: the validation script is part of the main clockwork code.
 However, you do not need to follow the
-[[main installation instructions|Installation]]
+main installation instructions
 for installing everything if you only want to run the
 validation. Instead, use the recommended method below.
 
@@ -46,9 +49,9 @@ validation. Instead, use the recommended method below.
 If you only want to run the validation, please see
 the recommended method above. Alternatively, if you
 want to use the Singularity container instead, then
-follow the [[main installation instructions|Installation]].
-Then replace each call to `clockwork_validate_spreadsheet` below, with
-`singularity exec clockwork validate_spreadsheet`.
+replace each call to `clockwork_validate_spreadsheet` below, with
+`singularity exec clockwork_container.img validate_spreadsheet`
+(replace `clockwork_container.img` with the name of your container file).
 
 ### Check the installation
 
@@ -58,7 +61,7 @@ If the installation was
 successful, then you should be able to get the help
 message:
 
-```
+```console
 $ clockwork_validate_spreadsheet -h
 usage: clockwork_validate_spreadsheet [options] <in.xlsx> <data_dir> <errors_out.txt>
 
@@ -83,7 +86,7 @@ optional arguments:
 All of the FASTQ files referred to in the spreadsheet should
 be in the same directory (or subdirectories of that directory).
 For example:
-```
+```console
 my_data/sample.1_1.fq.gz
 my_data/sample.1_2.fq.gz
 my_data/foo/sample.2_1.fq.gz
@@ -93,7 +96,7 @@ The FASTQ files are all in the root of `my_data/`, or in
 a subdirectory called `foo/`.
 
 The filenames used in the spreadsheet should be
-```
+```console
 sample.1_1.fq.gz
 sample.1_2.fq.gz
 foo/sample.2_1.fq.gz
@@ -108,7 +111,7 @@ Assuming the files are in a directory called `my_data` (like
 in the previous section), and the spreadsheet is called
 `import.xlsx`, run:
 
-```
+```sh
 clockwork_validate_spreadsheet import.xlsx my_data/ output.txt
 ```
 
