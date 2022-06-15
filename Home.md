@@ -10,7 +10,7 @@ in principle can be used on any bacteria.
 2. Two walkthroughs, depending on how you decide to run clockwork (see below
    for the options): [[clockwork scripts only|Walkthrough-scripts-only]], or
    using
-   [[nextflow and a database|Walkthrough-database-and-nextflow]]
+   [[nextflow and a database|Walkthrough-using-tracking-database]]
 3. How to use your own custom
    [[remove contamination data|Preparing-remove-contamination-reference-data]]
    specific to your species.
@@ -82,7 +82,7 @@ There are two different ways you can run the pipelines:
 There is a walkthrough for each of the options:
 
 1. [[Walkthrough: scripts only|Walkthrough-scripts-only]].
-2. [[Walkthrough: database and nextflow|Walkthrough-database-and-nextflow]].
+2. [[Walkthrough: database and nextflow|Walkthrough-using-tracking-database]].
 
 
 
