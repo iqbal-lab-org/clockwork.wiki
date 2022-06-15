@@ -267,7 +267,7 @@ to the pipeline.
 
 Run:
 ```sh
-nextflow run nextflow/import.nf \
+nextflow run clockwork/nextflow/import.nf \
   -with-singularity clockwork_container.img \
   --dropbox_dir dir_with_spreadheet_and_fastq_files \
   --pipeline_root Pipeline_root \
