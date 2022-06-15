@@ -16,7 +16,7 @@ in principle can be used on any bacteria.
    specific to your species.
 4. [[Pipeline output files|Pipeline-outputs]]
 5. A description of the
-   [[spreadsheet format for importing data|Import-spreadsheet.md]]
+   [[spreadsheet format for importing data|Import-spreadsheet]]
 6. [[Spreadsheet validation|Spreadsheet-validation]] - instructions for
    data submitters who want to validate an import spreadsheet.
 7. [[Information for developers|Information-for-developers]] - how to develop
