@@ -60,7 +60,7 @@ There are two different ways you can run the pipelines:
    Some pipelines will require running more than one clockwork script
    (for example to remove contamination, a script to map the reads, then
    a second script to make decontaminated FASTQ files).
-   Unlike options 2, this does not require nextflow and/or MySQL.
+   Unlike option 2, this does not require nextflow and/or MySQL.
    But it puts the responsibility on you to track all your samples
    and orchestrate running jobs.
 
@@ -149,7 +149,7 @@ Other distros may vary.
 ### Optional - nextflow
 
 If you are running [nextflow](https://www.nextflow.io/) pipelines - ie
-options 2 - then you
+option 2 - then you
 will need nextflow installed. The overall method is
 to get the clockwork nextflow scripts (eg by cloning the
 clockwork repository), then run a nextflow script but
