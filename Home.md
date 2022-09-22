@@ -3,6 +3,9 @@
 Note: these pipelines were made for the [CRyPTIC](http://www.crypticproject.org/) project, but
 in principle can be used on any bacteria.
 
+At a high level, each sample is processed by trimming reads, mapping reads, and
+then variant calling, outputting a file in the standard Variant Call Format
+(VCF).
 
 ## Table of contents
 
@@ -38,6 +41,8 @@ for each sequencing run. They are:
 * Variant call - the main Clockwork pipeline. Trims reads
   (Trimmomatic), calls variants (minimap2/SAMtools and Cortex),
   merges variant calls (Minos) to make final call set.
+  The output of this pipeline is variant calls in the standard Variant Call
+  Format (VCF).
 * Mykrobe - runs mykrobe predict
 
 
