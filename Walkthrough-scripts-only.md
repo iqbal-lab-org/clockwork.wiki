@@ -209,4 +209,11 @@ The output files are:
   as input to Minos to make the final call set.
 * `map.bam` - the mapped reads in a sorted BAM file (only present if the option
   `--keep_bam` was used).
+* `final.gvcf` - a GVCF file. At variant sites, the record from minos is used.
+  At all other positions, the VCF record from samtools is used.
+* `final.gvcf.fasta` - a FASTA file generated from the GVCF, containing
+  the inferred genome. Insertions in the sample sequence are removed, and
+  deletions are replaced with Ns. This means that the sequence has the
+  same length as the reference sequence. Low depth (<5) and heterozygous
+  (FRS < 0.9) are replaced with Ns.
 
