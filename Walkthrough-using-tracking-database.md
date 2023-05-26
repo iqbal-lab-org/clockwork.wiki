@@ -55,7 +55,18 @@ use nextflow. But note that:
   the `.nextflow*` files and the work directory.
 
 
+### Nextflow versions
 
+The nextflow pipelines are written in the older nextflow language DSL1
+and new versions of nextflow by default assume the newer language DLS2.
+However, even with newer versions of nextflow, you can tell it
+to run an older version in one of two ways:
+
+1. `export NXF_VER=22.10.0` before running nextflow
+2. prefix all the nextflow commands like this: `NXF_VER=22.10.0 nextflow run ...`
+
+This will mean the nextflow will not crash with an error about DSL1
+being unsopprted.
 
 # Overview
 
