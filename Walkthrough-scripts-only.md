@@ -12,6 +12,11 @@ This walkthrough will:
 4. Run the decontamination pipeline on the reads.
 5. Run the variant calling pipeline on each sample.
 
+Note: decontamination is optional (it is what we ran for processing CRyPTIC Mtb samples).
+You can skip it and just run variant calling if that makes sense for
+your data. There is nothing particularly special required for the input of
+variant calling, it just needs to be paired reads in
+FASTQ format.
 
 ## Get the Clockwork code
 
